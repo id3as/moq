@@ -22,11 +22,10 @@ import { type DecoderConfig, decoderConfig, type PlaybackIdentity, playbackIdent
 import { AudioDecodeLoop } from "./decode-loop";
 import { Handover } from "./handover";
 import { ringSamples } from "./latency";
-// Compiled and inlined as a blob URL via vite-plugin-worklet.
-import RenderWorklet from "./render-worklet.ts?worklet";
 import type { Source } from "./source";
 import { type DecodedSpan, Terminal } from "./terminal";
 import { Warmup } from "./warmup";
+import { renderWorkletUrl } from "./worklet-url";
 
 const LEGACY_WARMUP_CALLBACKS = 3;
 
@@ -173,7 +172,7 @@ export class Decoder {
 			// abandoned, so building against its name would throw. Gate on the race result, not
 			// `context.state`, because `AudioContext.close()` only flips `.state` to "closed" synchronously
 			// on Chrome (Firefox/Safari report "suspended").
-			const loaded = await effect.race(context.audioWorklet.addModule(RenderWorklet).then(() => true));
+			const loaded = await effect.race(context.audioWorklet.addModule(renderWorkletUrl()).then(() => true));
 			if (!loaded) return;
 
 			// Create the worklet node. outputChannelCount must be set explicitly

@@ -3,7 +3,13 @@ import { defineConfig } from "vite";
 import { workletInline } from "../common/vite-plugin-worklet";
 
 export default defineConfig({
-	plugins: [workletInline()],
+	// The render worklet also ships as its own file, for pages whose CSP blocks blob: scripts
+	// (see setRenderWorkletUrl).
+	plugins: [
+		workletInline(undefined, {
+			emit: { [resolve(__dirname, "src/audio/render-worklet.ts")]: "audio/render-worklet.js" },
+		}),
+	],
 	build: {
 		lib: {
 			entry: {

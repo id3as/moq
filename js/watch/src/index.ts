@@ -12,6 +12,7 @@ export type { BufferedRange, BufferedRanges } from "@moq/hang/container";
 export * as Net from "@moq/net";
 export * as Signals from "@moq/signals";
 export * as Audio from "./audio";
+export { setRenderWorkletUrl } from "./audio/worklet-url";
 export * from "./broadcast";
 export * from "./player";
 export * from "./sync";
