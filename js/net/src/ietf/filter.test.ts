@@ -6,7 +6,7 @@ import { Version } from "./version.ts";
 const OLD = Version.DRAFT_19;
 const NEW = Version.DRAFT_20;
 
-test("legacy live joins do not exclude the prefix without a joining FETCH", () => {
+test("legacy live joins start at the next group, not everything the publisher holds", () => {
 	for (const version of [
 		Version.DRAFT_14,
 		Version.DRAFT_15,
@@ -15,7 +15,7 @@ test("legacy live joins do not exclude the prefix without a joining FETCH", () =
 		Version.DRAFT_18,
 		Version.DRAFT_19,
 	]) {
-		expect([...Filter.encode(joinFilter(version), version)]).toEqual([3, 0, 0]);
+		expect([...Filter.encode(joinFilter(version), version)]).toEqual([1]);
 	}
 	expect([...Filter.encode(joinFilter(NEW), NEW)]).toEqual([1]);
 });
