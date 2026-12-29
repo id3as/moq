@@ -15,10 +15,12 @@ const GROUP_ORDER = 0x02;
  *
  * moq-lite joins at the start of the current group, which is a decodable point, and
  * draft-20's relative form is the first that can name it without knowing Largest Object.
- * Earlier drafts request unfiltered delivery because this client does not send joining FETCH.
+ * Earlier drafts can name only the next group's start: this client does not send a
+ * joining FETCH, and an unfiltered (AbsoluteStart {0, 0}) subscription lets a publisher
+ * replay everything it still holds, so a player would start seconds behind live.
  */
 export function joinFilter(version: IetfVersion): Filter.Filter {
-	return Filter.isDraft20(version) ? { kind: "relative", groups: 1n } : { kind: "unfiltered" };
+	return Filter.isDraft20(version) ? { kind: "relative", groups: 1n } : { kind: "relative", groups: 0n };
 }
 
 export class Subscribe {
